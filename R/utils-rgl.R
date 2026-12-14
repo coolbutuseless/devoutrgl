@@ -100,6 +100,43 @@ if (FALSE) {
 
   zz <- save_animated_scene()
 
-  rgl.close()
+  close3d()
 
+}
+# Preserve the positional arguments accepted by the previous rgl interfaces.
+set_scene_light <- function(theta = 0, phi = 0, viewpoint.rel = TRUE,
+                            ambient = "#FFFFFF", diffuse = "#FFFFFF",
+                            specular = "#FFFFFF", x = NULL, y = NULL, z = NULL) {
+  args <- as.list(match.call())[-1L]
+  if (missing(phi) && is.null(x)) {
+    args$phi <- 0
+  }
+  do.call(rgl::light3d, args)
+}
+
+set_scene_background <- function(sphere = FALSE, fogtype = "none",
+                                 color = c("black", "white"), back = "lines",
+                                 fogScale = 1, ...) {
+  fogScale <- as.numeric(fogScale)
+  stopifnot(length(fogScale) == 1L, fogScale > 0)
+  # Older rgl versions honor non-default fog scales in rgl.bg. Use the
+  # modern interface when the legacy function has been made defunct.
+  if (fogScale != 1 && "rgl.bg" %in% getNamespaceExports("rgl")) {
+    legacy_bg <- getExportedValue("rgl", "rgl.bg")
+    used_legacy <- tryCatch(
+      withCallingHandlers({
+        legacy_bg(sphere = sphere, fogtype = fogtype, color = color,
+                  back = back, fogScale = fogScale, ...)
+        TRUE
+      }, deprecatedWarning = function(w) invokeRestart("muffleWarning")),
+      defunctError = function(e) FALSE
+    )
+    if (used_legacy) {
+      return(invisible(NULL))
+    }
+  }
+
+  rgl::material3d(color = color, back = back, ...)
+  rgl::bg3d(color = color, sphere = sphere, back = back, fogtype = fogtype,
+            fogScale = fogScale, lit = rgl::material3d("lit"))
 }

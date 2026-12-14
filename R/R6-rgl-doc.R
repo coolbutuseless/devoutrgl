@@ -78,10 +78,10 @@ RGLDoc <- R6::R6Class(
     #'        \code{rgl::view3d()}.  Default: NULL
     #' @param zoom zoom level. default 0.800. Larger values make the plot appear
     #'        further from the screen.
-    #' @param light list of arguments to \code{rgl.light()} to define the
-    #'        light for this scene.
-    #' @param background list of arguments to \code{rgl.bg()} to define the
-    #'        background for these scene
+    #' @param light List of lighting settings such as \code{theta} and \code{phi}.
+    #'        See \code{rgl::light3d()} for available settings.
+    #' @param background List of background settings such as \code{color}.
+    #'        See \code{rgl::bg3d()} for available settings.
     #' @param default_material default material for objects
     #' @param polygon_offset_delta incremental change in \code{polygon_offset} after
     #'        every element is rendered.  Adjust this value to try and
@@ -117,13 +117,13 @@ RGLDoc <- R6::R6Class(
       #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
       # Set the light
       #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      rgl.clear('lights')
-      do.call(rgl.light, light)
+      clear3d('lights')
+      do.call(set_scene_light, light)
 
       #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
       # Set the background
       #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      do.call(rgl.bg, background)
+      do.call(set_scene_background, background)
 
       #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
       # Set the view
