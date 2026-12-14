@@ -97,11 +97,11 @@ further from the screen.}
 \item{\code{view3d_args}}{full viewpoint specification as a list of arguments to
 \code{rgl::view3d()}.  Default: NULL}
 
-\item{\code{light}}{list of arguments to \code{rgl.light()} to define the
-light for this scene.}
+\item{\code{light}}{List of lighting settings such as \code{theta} and \code{phi}.
+See \code{rgl::light3d()} for available settings.}
 
-\item{\code{background}}{list of arguments to \code{rgl.bg()} to define the
-background for these scene}
+\item{\code{background}}{List of background settings such as \code{color}.
+See \code{rgl::bg3d()} for available settings.}
 
 \item{\code{default_material}}{default material for objects}
 

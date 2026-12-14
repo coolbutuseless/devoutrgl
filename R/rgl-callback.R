@@ -72,7 +72,7 @@ rgl_close <- function(args, state) {
   # Only if explicitly requested will the rgl window get closed
   #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   if (isTRUE(state$rdata$close_window)) {
-    rgl::rgl.close()
+    rgl::close3d()
   }
 
   state

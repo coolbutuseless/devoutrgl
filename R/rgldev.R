@@ -36,16 +36,16 @@ all_debug_levels[[99]] <- c('device calls')
 #'        further from the screen.
 #' @param view3d_args full viewpoint specification as a list of arguments to
 #'        \code{rgl::view3d()}.  Default: NULL
-#' @param background Set the initial background. This is a list of arguments
-#'        to a call to \code{rgl::rgl.bg()}
+#' @param background List of background settings such as \code{color}.
+#'        See \code{rgl::bg3d()} for available settings.
 #' @param close_window Close window when \code{dev.off()} called? Default: FALSE
 #'        (leave window open).
 #' @param show_window Show rendering window? Default: display window only if
 #'        \code{interactive()} is TRUE.
 #' @param zscale Global Z scaling. Default: 1.  This is used as the argument
 #'        in a call to \code{rgl::aspect3d(1, 1, zscale)}
-#' @param light Set the light position. This is a list of arguments to a call
-#'        to  \code{rgl::rgl.light()}.
+#' @param light List of lighting settings such as \code{theta} and \code{phi}.
+#'        See \code{rgl::light3d()} for available settings.
 #' @param circle_segments Circles in \code{devoutrgl} are rendered as
 #'        polygons with this number of segments. Default: 10
 #' @param verbosity Set the verbosity level. Default 0 (be quiet), values up
